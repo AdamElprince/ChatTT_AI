@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI دردشة جامدة بدون صور 😎</title>
+<style>
+body {
+    background-color: #1e1e1e;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+h1 { color: #ff4b5c; }
+#chatArea { max-width: 600px; margin: auto; text-align: left; }
+.user, .bot {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 90%;
+}
+.user { background-color: #4b9eff; align-self: flex-end; }
+.bot { background-color: #333333; }
+input {
+    width: 70%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+    background-color: #ff4b5c;
+    color: white;
+}
+</style>
+</head>
+<body>
+<h1>AI دردشة جامدة 😎</h1>
+<div id="chatArea"></div>
+<div style="margin-top:20px;">
+    <input id="userInput" placeholder="اكتب كلامك هنا..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+const chatArea = document.getElementById("chatArea");
+
+// قاعدة الردود: كل كلمة مفتاحية لها أكتر من رد عشوائي
+const responses = [
+    { keywords: ["إزيك", "عامل إيه"], replies: ["تمام 😎 وإنت؟", "الحمد لله 😁 وإنت؟", "كويس 😎 أخبارك؟"] },
+    { keywords: ["فري فاير", "لعب"], replies: ["🔥 فري فاير جامدة!", "أيوه 😎 تحب اللعب؟", "🎮 الألعاب ممتعة جداً!"] },
+    { keywords: ["برمجة"], replies: ["رائع 👏 البرمجة حاجة عظيمة!", "💻 البرمجة ممتعة جدا!", "😎 استمر في التعلم!"] },
+    { keywords: ["ألعاب"], replies: ["تحب أكشن ولا استراتيجية؟ 😏", "🎮 الألعاب ممتعة جدا!", "😎 خلينا نلعب!"] },
+    { keywords: ["يوتيوب"], replies: ["يوتيوب فيه حاجات كتير ممتعة 😏", "📺 تحب تشوف إيه؟", "😎 فيه محتوى رهيب هناك!"] },
+    { keywords: ["مرح"], replies: ["😁 حلو، خلينا نستمتع!", "😎 تمام، الجو حلو!"] },
+    { keywords: ["حزين"], replies: ["😢 ماشي الحال، كل حاجة هتتحسن!", "😌 متقلقش، الأمور هتبقى كويسة!"] },
+    { keywords: ["تمام","كويس"], replies: ["تمام 😎، مبسوط انك كويس!", "😎 كويس جداً!"] },
+    { keywords: ["أكشن"], replies: ["أكشن جامد 💥", "🔥 جامد جدًا!"] },
+    { keywords: ["تفكير"], replies: ["تفكير ممتع 🧠", "😎 حلو التحليل ده!"] },
+    { keywords: [], replies: ["😎 حلو الكلام ده! قللي أكتر...", "😁 أكمل، عايز أسمع منك أكتر"] } // الرد الافتراضي
+];
+
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if(!text) return;
+
+    // عرض رسالة المستخدم
+    const userDiv = document.createElement("div");
+    userDiv.className = "user";
+    userDiv.textContent = text;
+    chatArea.appendChild(userDiv);
+
+    // البحث عن رد مناسب
+    let found = false;
+    for(let i=0;i<responses.length;i++){
+        for(let k=0;k<responses[i].keywords.length;k++){
+            if(text.includes(responses[i].keywords[k])){
+                const possibleReplies = responses[i].replies;
+                const reply = possibleReplies[Math.floor(Math.random()*possibleReplies.length)];
+                addBotMessage(reply);
+                found = true;
+                break;
+            }
+        }
+        if(found) break;
+    }
+
+    // الرد الافتراضي لو مافيش كلمة مطابقة
+    if(!found){
+        const defaultReplies = responses[responses.length-1].replies;
+        const reply = defaultReplies[Math.floor(Math.random()*defaultReplies.length)];
+        addBotMessage(reply);
+    }
+
+    input.value = "";
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function addBotMessage(msg){
+    const botDiv = document.createElement("div");
+    botDiv.className = "bot";
+    botDiv.textContent = msg;
+    chatArea.appendChild(botDiv);
+}
+</script>
+</body>
+</html>
